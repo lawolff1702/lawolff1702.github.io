@@ -40,7 +40,7 @@ class LinearModel:
             y_hat, torch.Tensor: vector predictions in {0.0, 1.0}. y_hat.size() = (n,)
         """
 
-        return 1.0 if self.score(X) > 0 else 0.0
+        return (self.score(X) > 0).float()
 
 
 class Perceptron(LinearModel):
